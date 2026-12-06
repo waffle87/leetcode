@@ -1,5 +1,6 @@
 # 2097. Valid Arrangement of Pairs
-from collections import defaultdict
+from collections import Counter, defaultdict
+from operator import itemgetter
 
 """
 you are given a 0-indexed 2d integer array 'pairs' where 'pairs[i] =
@@ -10,31 +11,22 @@ exists a valid arrangement of 'pairs'.
 """
 
 
-class Solution(object):
-    def validArrangement(self, pairs):
-        """
-        :type pairs: List[List[int]]
-        :rtype: List[List[int]]
-        """
-        graph, degree = defaultdict(list), defaultdict(int)
-        for x, y in pairs:
-            graph[x].append(y)
-            degree[x] += 1
-            degree[y] -= 1
-        for k in degree:
-            if degree[k] == 1:
-                x = k
-                break
-        ans = []
-
-        def euler(x):
-            while graph[x]:
-                euler(graph[x].pop())
-            ans.append(x)
-
-        euler(x)
-        ans.reverse()
-        return [[ans[i], ans[i + 1]] for i in range(len(ans) - 1)]
+class Solution:
+    def validArrangement(self, pairs: list[list[int]]) -> list[list[int]]:
+        into = defaultdict(list)
+        for a, b in pairs:
+            into[b].append(a)
+        exits = Counter(map(itemgetter(0), pairs))
+        prev = next((b for b in into if len(into[b]) > exits[b]), pairs[0][1])
+        ans, stack = [], [prev]
+        while stack:
+            if starts := into[stack[-1]]:
+                stack.append(starts.pop())
+            else:
+                a = stack.pop()
+                if stack:
+                    ans.append((a, stack[-1]))
+        return ans
 
 
 if __name__ == "__main__":
