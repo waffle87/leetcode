@@ -38,6 +38,7 @@ struct Node {
 struct two_d_arr *two_d_arr_init(int row_size, int col_size,
                                  int arr[row_size][col_size]);
 void two_d_arr_free(struct two_d_arr *obj);
+void two_d_arr_print(int **arr, int rows, int cols, int expected[rows][cols]);
 
 struct ListNode *listnode_create(int val);
 struct ListNode *listnode_build(int *vals, int size);

@@ -72,34 +72,9 @@ int main() {
       **ffl2 = findFarmland(l2->arr, l2->row_size, l2->col_size, &rs2, &rcs2);
   int rs3, *rcs3,
       **ffl3 = findFarmland(l3->arr, l3->row_size, l3->col_size, &rs3, &rcs3);
-  printf("[");
-  for (int i = 0; i < rs1; i++) {
-    printf("[");
-    for (int j = 0; j < rcs1[i]; j++) {
-      printf("%d ", ffl1[i][j]);
-      assert(ffl1[i][j] == r1[i][j]);
-    }
-    printf("]");
-  }
-  printf("]\n[");
-  for (int i = 0; i < rs2; i++) {
-    printf("[");
-    for (int j = 0; j < rcs2[i]; j++) {
-      printf("%d ", ffl2[i][j]);
-      assert(ffl2[i][j] == r2[i][j]);
-    }
-    printf("]");
-  }
-  printf("]\n[");
-  for (int i = 0; i < rs3; i++) {
-    printf("[");
-    for (int j = 0; j < rcs3[i]; j++) {
-      printf("%d ", ffl3[i][j]);
-      assert(ffl3[i][j] == r3[i][j]);
-    }
-    printf("]");
-  }
-  printf("]\n");
+  two_d_arr_print(ffl1, rs1, rcs1[0], r1);
+  two_d_arr_print(ffl2, rs2, rcs2[0], r2);
+  two_d_arr_print(ffl3, rs3, rcs3[0], r3);
   for (int i = 0; i < rs1; i++)
     free(ffl1[i]);
   free(ffl1);

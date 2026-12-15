@@ -21,6 +21,23 @@ void two_d_arr_free(struct two_d_arr *obj) {
   free(obj->col_size);
 }
 
+void two_d_arr_print(int **arr, int rows, int cols, int expected[rows][cols]) {
+  printf("[");
+  for (int i = 0; i < rows; i++) {
+    printf("[");
+    for (int j = 0; j < cols; j++) {
+      printf("%d", arr[i][j]);
+      assert(arr[i][j] == expected[i][j]);
+      if (j < cols - 1)
+        printf(", ");
+    }
+    printf("]");
+    if (i < rows - 1)
+      printf(", ");
+  }
+  printf("]\n");
+}
+
 struct ListNode *listnode_create(int val) {
   struct ListNode *new = (struct ListNode *)malloc(sizeof(struct ListNode));
   new->val = val;
