@@ -1,5 +1,4 @@
 # 2088. Count Fertile Pyramids in a Land
-from itertools import product
 
 """
 a farmer has a rectangular grid of land with 'm' rows and 'n' columns that
@@ -16,29 +15,22 @@ total number of pyramidal and inverse pyramidal plots that can be found in
 """
 
 
-class Solution(object):
-    def countPyramids(self, grid):
-        """
-        :type grid: List[List[int]]
-        :rtype: int
-        """
-        m, n, ans = len(grid), len(grid[0]), 0
+class Solution:
+    def countPyramids(self, grid: list[list[int]]) -> int:
+        width = len(grid[0]) + 1
+        digits = bytes.maketrans(b"\0\1", b"01")
 
-        def dp(i, j, dir):
-            if (
-                grid[i][j] == 1
-                and 0 <= i + dir < m
-                and j > 0
-                and j + 1 < n
-                and grid[i + dir][j] == 1
-            ):
-                return min(dp(i + dir, j - 1, dir), dp(i + dir, j + 1, dir)) + 1
-            return grid[i][j]
+        def count(grid: list[list[int]]) -> int:
+            land = int(b"0".join(bytes(row).translate(digits) for row in grid), 2)
+            ans, prev = 0, land
+            while prev:
+                above = prev >> width
+                curr = land & (above << 1) & above & (above >> 1)
+                ans += curr.bit_count()
+                prev = curr
+            return ans
 
-        for i, j in product(range(m), range(n)):
-            ans += max(0, dp(i, j, 1) - 1)
-            ans += max(0, dp(i, j, -1) - 1)
-        return ans
+        return count(grid) + count(grid[::-1])
 
 
 if __name__ == "__main__":
