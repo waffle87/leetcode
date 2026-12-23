@@ -8,21 +8,21 @@ along long its substrings. a substring is a contiguous sequence of characters
 within a string.
 """
 
+import numpy as np
 
-class Solution(object):
-    def appealSum(self, s):
-        """
-        :type s: str
-        :rtype: int
-        """
-        ans, last = 0, {}
-        for i, c in enumerate(s):
-            last[c] = i + 1
-            ans += sum(last.values())
-        return ans
+
+class Solution:
+    def appealSum(self, s: str) -> int:
+        a = np.frombuffer(s.encode(), np.uint8)
+        i = np.argsort(a, kind="stable")
+        prev = np.roll(i, 1)
+        prev[np.diff(a[i], prepend=0) > 0] = -1
+        starts = i - prev
+        ends = len(s) - i
+        return int(starts @ ends)
 
 
 if __name__ == "__main__":
     obj = Solution()
-    print(obj.appealSum("abbca"))  # expect: 28
-    print(obj.appealSum("code"))  # expect: 20
+    print(obj.appealSum("abbca"))
+    print(obj.appealSum("code"))
