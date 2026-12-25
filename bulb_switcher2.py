@@ -12,23 +12,26 @@ return the number of different possible statuses after performing all
 'presses' to button presses.
 """
 
+from itertools import product
 
-class Solution(object):
-    def flipLights(self, n, presses):
-        """
-        :type n: int
-        :type presses: int
-        :rtype: int
-        """
-        n = min(3, n)
-        if presses == 0:
-            return 1
-        elif presses == 1:
-            return [2, 3, 4][n - 1]
-        elif presses == 2:
-            return [2, 4, 7][n - 1]
-        else:
-            return [2, 4, 8][n - 1]
+
+class Solution:
+    def flipLights(self, n: int, presses: int) -> int:
+        vis = set()
+        switches = [
+            int("111111"[-n:], 2),
+            int("101010"[-n:], 2),
+            int("010101"[-n:], 2),
+            int("001001"[-n:], 2),
+        ]
+        for ops in product((0, 1), repeat=4):
+            if sum(ops) % 2 == presses % 2 and sum(ops) <= presses:
+                bulbs = int("111111", 2)
+                for i, op in enumerate(ops):
+                    if op == 1:
+                        bulbs ^= switches[i]
+                vis.add(bulbs)
+        return len(vis)
 
 
 if __name__ == "__main__":

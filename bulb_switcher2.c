@@ -20,10 +20,10 @@ struct state_set {
   int cnt;
 };
 
-unsigned char op1(unsigned char x) { return x ^ 0x0F; }
-unsigned char op2(unsigned char x) { return x ^ 0x0A; }
-unsigned char op3(unsigned char x) { return x ^ 0x05; }
-unsigned char op4(unsigned char x) { return x ^ 0x09; }
+unsigned char op1(unsigned char x) { return x ^ 0xF; }
+unsigned char op2(unsigned char x) { return x ^ 0xA; }
+unsigned char op3(unsigned char x) { return x ^ 0x5; }
+unsigned char op4(unsigned char x) { return x ^ 0x9; }
 
 struct state_set step(struct state_set states, unsigned char mask) {
   struct state_set res = {.cnt = 0};
@@ -51,19 +51,19 @@ struct state_set step(struct state_set states, unsigned char mask) {
 int flipLights(int n, int presses) {
   if (!presses)
     return 1;
-  unsigned char mask = 0x0F;
+  unsigned char mask = 0xF;
   switch (mask) {
   case 1:
     mask = 1;
     break;
   case 2:
-    mask = 0x03;
+    mask = 3;
     break;
   case 3:
-    mask = 0x07;
+    mask = 7;
     break;
   }
-  struct state_set reached = {.cnt = 1, .data[0] = 0x0F & mask};
+  struct state_set reached = {.cnt = 1, .data[0] = 0xF & mask};
   int rounds = fmin(4, presses);
   for (int i = 0; i < rounds; i++)
     reached = step(reached, mask);
@@ -71,6 +71,16 @@ int flipLights(int n, int presses) {
 }
 
 int main() {
+  int r1 = flipLights(1, 1);
+  int r2 = flipLights(2, 1);
+  int r3 = flipLights(3, 1);
+  printf("%d\n", r1);
+  assert(r1 == 2);
+  printf("%d\n", r2);
+  assert(r2 == 3);
+  printf("%d\n", r3);
+  assert(r3 == 4);
+
   printf("%d\n", flipLights(1, 1)); // expect: 2
   printf("%d\n", flipLights(2, 1)); // expect: 3
   printf("%d\n", flipLights(3, 1)); // expect: 4
