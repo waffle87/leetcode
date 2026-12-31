@@ -8,17 +8,12 @@ there is an undirected star graph consisting of 'n' nodes labeled from 1 to
 an edge between the node 'ui' and 'vi'. return the centre of the star graph.
 """
 
+from itertools import pairwise
 
-class Solution(object):
-    def findCenter(self, edges):
-        """
-        :type edges: List[List[int]]
-        :rtype: int
-        """
-        x, y = edges[0][0], edges[0][1]
-        if x == edges[1][0] or x == edges[1][1]:
-            return x
-        return y
+
+class Solution:
+    def findCenter(self, edges: list[list[int]]) -> int:
+        return next(p for p, q in pairwise(sorted(edges[0] + edges[1])) if p == q)
 
 
 if __name__ == "__main__":
