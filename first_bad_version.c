@@ -15,15 +15,13 @@
 bool isBadVersion(int version);
 
 int firstBadVersion(int n) {
-  int start = 0, end = n;
-  while (end - start > 1) {
-    int mid = start + (end - start) / 2;
-    if (isBadVersion(mid))
-      end = mid;
-    else
-      start = mid;
+  int ans = 0;
+  for (int i = 30; i >= 0; i--) {
+    ans |= 1 << i;
+    if (ans > n || isBadVersion(ans))
+      ans ^= 1 << i;
   }
-  return end;
+  return ++ans;
 }
 
 int main() {

@@ -13,16 +13,13 @@ first bad version. you should minimise the number of calls to the api.
 """
 
 
-class Solution(object):
-    def firstBadVersion(self, n):
-        """
-        :type n: int
-        :rtype: int
-        """
-        return bisect_left(self, True, 1, n)
+def isBadVersion(version: int) -> bool:
+    pass
 
-    def __getitem__(self, key):
-        return isBadVersion(key)
+
+class Solution:
+    def firstBadVersion(self, n: int) -> int:
+        return bisect_left(range(n), True, 1, key=isBadVersion)
 
 
 if __name__ == "__main__":
